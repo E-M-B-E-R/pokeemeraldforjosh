@@ -83,12 +83,15 @@ void ClearRoamerLocationData(void)
 
 static void CreateInitialRoamerMon(bool16 createLatios)
 {
+    u32 personality;
+
     if (!createLatios)
         ROAMER->species = SPECIES_LATIAS;
     else
         ROAMER->species = SPECIES_LATIOS;
 
-    CreateMon(&gEnemyParty[0], ROAMER->species, 40, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    personality = Random32();
+    CreateMon(&gEnemyParty[0], ROAMER->species, 40, USE_RANDOM_IVS, TRUE, MakePersonalityShiny(personality, GetNatureFromPersonality(personality)), OT_ID_PLAYER_ID, 0);
     ROAMER->level = 40;
     ROAMER->status = 0;
     ROAMER->active = TRUE;
