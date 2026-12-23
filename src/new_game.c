@@ -184,6 +184,7 @@ void NewGameInitData(void)
     ClearRoamerLocationData();
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();
+    AddBagItem(Random() % 2 ? ITEM_MACH_BIKE : ITEM_ACRO_BIKE, 1);
     NewGameInitPCItems();
     ClearPokeblocks();
     ClearDecorationInventories();
