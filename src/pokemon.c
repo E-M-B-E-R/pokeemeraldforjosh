@@ -2907,12 +2907,14 @@ void BoxMonToMon(const struct BoxPokemon *src, struct Pokemon *dest)
     CalculateMonStats(dest);
 }
 
+#define LEVEL_SCALE_MAX_LEAD 5
+
 // Weighted blend of the player's strongest mon and the average of their top 3.
 // Returns 0 if the party has no non-egg mons.
 u8 GetLevelScaleReference(void)
 {
     u8 top[3] = {0, 0, 0};
-    u32 sum = 0, count = 0;
+    u32 sum = 0, count = 0, partySum = 0, partyCount = 0, reference;
     s32 i, j;
 
     for (i = 0; i < PARTY_SIZE; i++)
@@ -2924,6 +2926,8 @@ u8 GetLevelScaleReference(void)
             continue;
 
         level = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
+        partySum += level;
+        partyCount++;
         for (j = 0; j < 3; j++)
         {
             if (level > top[j])
@@ -2946,7 +2950,12 @@ u8 GetLevelScaleReference(void)
     if (count == 0)
         return 0;
 
-    return (60 * top[0] + 40 * (sum / count) + 50) / 100;
+    reference = (60 * top[0] + 40 * (sum / count) + 50) / 100;
+
+    // Cap the lead over the whole-party average so under-leveled mons stay viable.
+    if (reference > partySum / partyCount + LEVEL_SCALE_MAX_LEAD)
+        reference = partySum / partyCount + LEVEL_SCALE_MAX_LEAD;
+    return reference;
 }
 
 u8 GetLevelFromMonExp(struct Pokemon *mon)
