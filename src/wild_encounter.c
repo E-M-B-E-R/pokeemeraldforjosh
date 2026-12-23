@@ -376,20 +376,32 @@ static u8 PickWildMonNature(void)
     return Random() % NUM_NATURES;
 }
 
-// Wild levels follow the player's party but keep their position within the slot's level range.
+// Wild levels follow the lead Pokemon, staying within 2 levels below and 5 above it.
 static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
 {
     u8 level = ChooseWildMonLevelUnscaled(wildPokemon);
     u8 min = wildPokemon->minLevel < wildPokemon->maxLevel ? wildPokemon->minLevel : wildPokemon->maxLevel;
-    u8 reference = GetLevelScaleReference();
-    s32 scaled;
+    s32 lead = 0, scaled, i;
 
-    if (reference == 0)
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+        {
+            lead = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
+            break;
+        }
+    }
+    if (lead == 0)
         return level;
 
-    scaled = reference - 2 + (level - min);
-    if (scaled < level)
-        scaled = level;
+    scaled = lead - 2 + (level - min);
+    if (scaled > lead + 5)
+        scaled = lead + 5;
+    if (scaled < lead - 2)
+        scaled = lead - 2;
+    if (scaled < 1)
+        scaled = 1;
     if (scaled > MAX_LEVEL)
         scaled = MAX_LEVEL;
     return scaled;
