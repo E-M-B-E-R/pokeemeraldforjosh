@@ -3179,6 +3179,41 @@ static void PrintInfoScreenText(const u8 *str, u8 left, u8 top)
     AddTextPrinterParameterized4(0, FONT_NORMAL, left, top, 0, 0, color, TEXT_SKIP_DRAW, str);
 }
 
+static void PrintMonDescription(const u8 *description)
+{
+    u8 wrapped[256];
+    u8 *dst = wrapped;
+    u8 *lineStart = wrapped;
+    u8 *lastSpace = NULL;
+    const u8 *src = description;
+
+    while (*src != EOS)
+    {
+        u8 c = *src++;
+
+        *dst++ = c;
+        if (c == CHAR_NEWLINE)
+        {
+            lineStart = dst;
+            lastSpace = NULL;
+            continue;
+        }
+        if (c == CHAR_SPACE)
+            lastSpace = dst - 1;
+
+        *dst = EOS;
+        if (GetStringWidth(FONT_NORMAL, lineStart, 0) > DISPLAY_WIDTH && lastSpace != NULL)
+        {
+            *lastSpace = CHAR_NEWLINE;
+            lineStart = lastSpace + 1;
+            lastSpace = NULL;
+        }
+    }
+
+    *dst = EOS;
+    PrintInfoScreenText(wrapped, GetStringCenterAlignXOffset(FONT_NORMAL, wrapped, DISPLAY_WIDTH), 95);
+}
+
 #define tScrolling       data[0]
 #define tMonSpriteDone   data[1]
 #define tBgLoaded        data[2]
@@ -4148,7 +4183,7 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
         description = gPokedexEntries[num].description;
     else
         description = sExpandedPlaceholder_PokedexDescription;
-    PrintInfoScreenText(description, GetStringCenterAlignXOffset(FONT_NORMAL, description, DISPLAY_WIDTH), 95);
+    PrintMonDescription(description);
 }
 
 static void PrintMonHeight(u16 height, u8 left, u8 top)
