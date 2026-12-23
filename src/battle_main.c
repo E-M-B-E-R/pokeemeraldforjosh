@@ -1957,6 +1957,67 @@ static void SpriteCB_UnusedBattleInit_Main(struct Sprite *sprite)
     }
 }
 
+static s32 GetTrainerLevelDelta(u16 trainerNum)
+{
+    s32 i, delta, bonus;
+    u8 maxLevel = 0;
+    u8 reference = GetLevelScaleReference();
+    const struct Trainer *trainer = &gTrainers[trainerNum];
+
+    if (reference == 0)
+        return 0;
+
+    for (i = 0; i < trainer->partySize; i++)
+    {
+        u8 level;
+
+        switch (trainer->partyFlags)
+        {
+        case 0:
+            level = trainer->party.NoItemDefaultMoves[i].lvl;
+            break;
+        case F_TRAINER_PARTY_CUSTOM_MOVESET:
+            level = trainer->party.NoItemCustomMoves[i].lvl;
+            break;
+        case F_TRAINER_PARTY_HELD_ITEM:
+            level = trainer->party.ItemDefaultMoves[i].lvl;
+            break;
+        default:
+            level = trainer->party.ItemCustomMoves[i].lvl;
+            break;
+        }
+        if (level > maxLevel)
+            maxLevel = level;
+    }
+
+    switch (trainer->trainerClass)
+    {
+    case TRAINER_CLASS_LEADER:
+        bonus = 2;
+        break;
+    case TRAINER_CLASS_ELITE_FOUR:
+        bonus = 3;
+        break;
+    case TRAINER_CLASS_CHAMPION:
+        bonus = 5;
+        break;
+    default:
+        bonus = 0;
+        break;
+    }
+
+    // Never lower a trainer below their original levels.
+    delta = reference + bonus - maxLevel;
+    return delta > 0 ? delta : 0;
+}
+
+static u8 ScaleTrainerMonLevel(u8 level, s32 delta)
+{
+    s32 scaled = level + delta;
+
+    return scaled > MAX_LEVEL ? MAX_LEVEL : scaled;
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 firstTrainer)
 {
     u32 nameHash = 0;
@@ -1964,6 +2025,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
     u8 fixedIV;
     s32 i, j;
     u8 monsCount;
+    s32 levelDelta;
 
     if (trainerNum == TRAINER_SECRET_BASE)
         return 0;
@@ -1986,6 +2048,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
         {
             monsCount = gTrainers[trainerNum].partySize;
         }
+
+        levelDelta = GetTrainerLevelDelta(trainerNum);
 
         for (i = 0; i < monsCount; i++)
         {
@@ -2011,7 +2075,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 break;
             }
             case F_TRAINER_PARTY_CUSTOM_MOVESET:
@@ -2023,7 +2087,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)
                 {
@@ -2041,7 +2105,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
                 break;
@@ -2055,7 +2119,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
 

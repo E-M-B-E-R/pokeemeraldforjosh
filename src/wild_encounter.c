@@ -265,7 +265,7 @@ static u8 ChooseWildMonIndex_Fishing(u8 rod)
     return wildMonIndex;
 }
 
-static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
+static u8 ChooseWildMonLevelUnscaled(const struct WildPokemon *wildPokemon)
 {
     u8 min;
     u8 max;
@@ -374,6 +374,25 @@ static u8 PickWildMonNature(void)
 
     // random nature
     return Random() % NUM_NATURES;
+}
+
+// Wild levels follow the player's party but keep their position within the slot's level range.
+static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
+{
+    u8 level = ChooseWildMonLevelUnscaled(wildPokemon);
+    u8 min = wildPokemon->minLevel < wildPokemon->maxLevel ? wildPokemon->minLevel : wildPokemon->maxLevel;
+    u8 reference = GetLevelScaleReference();
+    s32 scaled;
+
+    if (reference == 0)
+        return level;
+
+    scaled = reference - 2 + (level - min);
+    if (scaled < level)
+        scaled = level;
+    if (scaled > MAX_LEVEL)
+        scaled = MAX_LEVEL;
+    return scaled;
 }
 
 static void CreateWildMon(u16 species, u8 level)
