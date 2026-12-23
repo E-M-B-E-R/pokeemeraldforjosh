@@ -527,7 +527,7 @@ void BoxMonRestorePP(struct BoxPokemon *boxMon);
 void SetMonPreventsSwitchingString(void);
 void SetWildMonHeldItem(void);
 void RandomizeMonHeldItem(struct Pokemon *mon, u32 seed);
-void RandomizeMonTrainerHeldItem(struct Pokemon *party, u8 index, u32 seed);
+void RandomizeMonTrainerHeldItem(struct Pokemon *mon, u32 seed);
 void RandomizeMonMoves(struct Pokemon *mon, u32 seed);
 bool8 IsMonShiny(struct Pokemon *mon);
 bool8 IsShinyOtIdPersonality(u32 otId, u32 personality);

@@ -6764,23 +6764,11 @@ void RandomizeMonHeldItem(struct Pokemon *mon, u32 seed)
     SetMonData(mon, MON_DATA_HELD_ITEM, &item);
 }
 
-// Gives the party member a berry that no earlier party member holds.
-void RandomizeMonTrainerHeldItem(struct Pokemon *party, u8 index, u32 seed)
+void RandomizeMonTrainerHeldItem(struct Pokemon *mon, u32 seed)
 {
-    u16 item;
-    s32 i;
-    bool32 duplicate;
+    u16 item = sTrainerHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sTrainerHeldItems)];
 
-    do
-    {
-        item = sTrainerHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sTrainerHeldItems)];
-        duplicate = FALSE;
-        for (i = 0; i < index; i++)
-            if (GetMonData(&party[i], MON_DATA_HELD_ITEM) == item)
-                duplicate = TRUE;
-    } while (duplicate);
-
-    SetMonData(&party[index], MON_DATA_HELD_ITEM, &item);
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
 }
 
 static u16 PickRandomMove(u32 *state, bool32 damaging, const u16 *moves, s32 count)
