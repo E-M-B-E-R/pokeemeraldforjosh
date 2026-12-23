@@ -2302,6 +2302,32 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     GiveBoxMonInitialMoveset(boxMon);
 }
 
+// Rewrites the upper personality bits so the mon is shiny for the player's trainer ID.
+// The low byte (gender, ability slot) and the nature are preserved.
+static u32 MakePersonalityShiny(u32 personality, u8 nature)
+{
+    u32 otId = gSaveBlock2Ptr->playerTrainerId[0]
+             | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
+             | (gSaveBlock2Ptr->playerTrainerId[2] << 16)
+             | (gSaveBlock2Ptr->playerTrainerId[3] << 24);
+    u16 idXor = HIHALF(otId) ^ LOHALF(otId);
+    u32 i, shinyValue;
+
+    for (i = 0; i < 256; i++)
+    {
+        u16 low = (personality & 0xFF) | ((((personality >> 8) + i) & 0xFF) << 8);
+
+        for (shinyValue = 0; shinyValue < SHINY_ODDS; shinyValue++)
+        {
+            u32 candidate = ((low ^ idXor ^ shinyValue) << 16) | low;
+
+            if (GetNatureFromPersonality(candidate) == nature)
+                return candidate;
+        }
+    }
+    return personality;
+}
+
 void CreateMonWithNature(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 nature)
 {
     u32 personality;
@@ -2312,6 +2338,7 @@ void CreateMonWithNature(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV,
     }
     while (nature != GetNatureFromPersonality(personality));
 
+    personality = MakePersonalityShiny(personality, nature);
     CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PLAYER_ID, 0);
 }
 
@@ -2342,6 +2369,7 @@ void CreateMonWithGenderNatureLetter(struct Pokemon *mon, u16 species, u8 level,
             || gender != GetGenderFromSpeciesAndPersonality(species, personality));
     }
 
+    personality = MakePersonalityShiny(personality, nature);
     CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PLAYER_ID, 0);
 }
 
