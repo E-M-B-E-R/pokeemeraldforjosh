@@ -1967,6 +1967,10 @@ static s32 GetTrainerLevelDelta(u16 trainerNum)
     if (reference == 0)
         return 0;
 
+    // The first rival battle keeps its original levels
+    if (trainerNum >= TRAINER_BRENDAN_ROUTE_103_MUDKIP && trainerNum <= TRAINER_MAY_ROUTE_103_TORCHIC)
+        return 0;
+
     for (i = 0; i < trainer->partySize; i++)
     {
         u8 level;
