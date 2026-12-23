@@ -786,7 +786,7 @@
       "x": 75,
       "y": 1,
       "elevation": 3,
-      "item": "ITEM_SUPER_REPEL",
+      "item": "ITEM_PERSIM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL"
     },
     {
@@ -809,7 +809,7 @@
       "x": 12,
       "y": 1,
       "elevation": 3,
-      "item": "ITEM_REVIVE",
+      "item": "ITEM_NEVER_MELT_ICE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_REVIVE"
     },
     {
@@ -817,7 +817,7 @@
       "x": 91,
       "y": 15,
       "elevation": 3,
-      "item": "ITEM_HYPER_POTION",
+      "item": "ITEM_MOON_STONE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_HYPER_POTION"
     },
     {
@@ -825,7 +825,7 @@
       "x": 139,
       "y": 15,
       "elevation": 3,
-      "item": "ITEM_PP_UP",
+      "item": "ITEM_DIRE_HIT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP"
     },
     {
@@ -833,7 +833,7 @@
       "x": 138,
       "y": 18,
       "elevation": 3,
-      "item": "ITEM_RARE_CANDY",
+      "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY"
     }
   ]

@@ -107,7 +107,7 @@
       "x": 41,
       "y": 11,
       "elevation": 3,
-      "item": "ITEM_POKE_BALL",
+      "item": "ITEM_HARD_STONE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_106_POKE_BALL"
     },
     {
@@ -115,7 +115,7 @@
       "x": 53,
       "y": 12,
       "elevation": 0,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_CORNN_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_106_STARDUST"
     },
     {
@@ -123,7 +123,7 @@
       "x": 68,
       "y": 15,
       "elevation": 3,
-      "item": "ITEM_HEART_SCALE",
+      "item": "ITEM_BURN_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_106_HEART_SCALE"
     },
     {

@@ -51,7 +51,7 @@
       "x": 32,
       "y": 29,
       "elevation": 0,
-      "item": "ITEM_ZINC",
+      "item": "ITEM_TM_AERIAL_ACE",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC"
     },
     {
@@ -59,7 +59,7 @@
       "x": 27,
       "y": 8,
       "elevation": 0,
-      "item": "ITEM_CALCIUM",
+      "item": "ITEM_TM_REFLECT",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM"
     },
     {
@@ -67,7 +67,7 @@
       "x": 7,
       "y": 5,
       "elevation": 0,
-      "item": "ITEM_PROTEIN",
+      "item": "ITEM_TM_FACADE",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN"
     },
     {
@@ -75,7 +75,7 @@
       "x": 19,
       "y": 43,
       "elevation": 0,
-      "item": "ITEM_IRON",
+      "item": "ITEM_LAVA_COOKIE",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON"
     }
   ]
