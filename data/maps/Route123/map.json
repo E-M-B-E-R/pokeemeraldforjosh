@@ -786,7 +786,7 @@
       "x": 75,
       "y": 1,
       "elevation": 3,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL"
     },
     {
@@ -809,7 +809,7 @@
       "x": 12,
       "y": 1,
       "elevation": 3,
-      "item": "ITEM_CHARCOAL",
+      "item": "ITEM_TM_FOCUS_PUNCH",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_REVIVE"
     },
     {
@@ -817,7 +817,7 @@
       "x": 91,
       "y": 15,
       "elevation": 3,
-      "item": "ITEM_THICK_CLUB",
+      "item": "ITEM_TM_STEEL_WING",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_HYPER_POTION"
     },
     {
@@ -825,7 +825,7 @@
       "x": 139,
       "y": 15,
       "elevation": 3,
-      "item": "ITEM_POISON_BARB",
+      "item": "ITEM_TM_FIRE_BLAST",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP"
     },
     {
@@ -833,7 +833,7 @@
       "x": 138,
       "y": 18,
       "elevation": 3,
-      "item": "ITEM_AWAKENING",
+      "item": "ITEM_X_SPECIAL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY"
     }
   ]

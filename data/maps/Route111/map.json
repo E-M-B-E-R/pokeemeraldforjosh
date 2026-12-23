@@ -1067,7 +1067,7 @@
       "x": 26,
       "y": 70,
       "elevation": 0,
-      "item": "ITEM_LEFTOVERS",
+      "item": "ITEM_HEAL_POWDER",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_111_STARDUST"
     },
     {
@@ -1104,7 +1104,7 @@
       "x": 19,
       "y": 55,
       "elevation": 0,
-      "item": "ITEM_CLEANSE_TAG",
+      "item": "ITEM_RAZZ_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_111_PROTEIN"
     },
     {
@@ -1112,7 +1112,7 @@
       "x": 35,
       "y": 66,
       "elevation": 0,
-      "item": "ITEM_X_ATTACK",
+      "item": "ITEM_DIRE_HIT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_111_RARE_CANDY"
     },
     {

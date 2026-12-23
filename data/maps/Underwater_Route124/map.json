@@ -33,7 +33,7 @@
       "x": 42,
       "y": 51,
       "elevation": 0,
-      "item": "ITEM_SEA_INCENSE",
+      "item": "ITEM_HONDEW_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_124_CARBOS"
     },
     {
@@ -41,7 +41,7 @@
       "x": 14,
       "y": 40,
       "elevation": 0,
-      "item": "ITEM_TM_BRICK_BREAK",
+      "item": "ITEM_EXP_SHARE",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_124_GREEN_SHARD"
     },
     {
@@ -49,7 +49,7 @@
       "x": 66,
       "y": 34,
       "elevation": 3,
-      "item": "ITEM_GREPA_BERRY",
+      "item": "ITEM_TM_LIGHT_SCREEN",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_124_PEARL"
     },
     {
@@ -57,7 +57,7 @@
       "x": 64,
       "y": 54,
       "elevation": 3,
-      "item": "ITEM_TM_ROAR",
+      "item": "ITEM_ANTIDOTE",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_124_BIG_PEARL"
     },
     {
@@ -65,7 +65,7 @@
       "x": 70,
       "y": 64,
       "elevation": 3,
-      "item": "ITEM_TM_ICE_BEAM",
+      "item": "ITEM_TM_SAFEGUARD",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1"
     },
     {
@@ -73,7 +73,7 @@
       "x": 42,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_X_ATTACK",
+      "item": "ITEM_TM_TAUNT",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_124_CALCIUM"
     },
     {
@@ -81,7 +81,7 @@
       "x": 45,
       "y": 36,
       "elevation": 3,
-      "item": "ITEM_MAX_POTION",
+      "item": "ITEM_FOCUS_BAND",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_2"
     }
   ]

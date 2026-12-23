@@ -849,7 +849,7 @@
       "x": 17,
       "y": 82,
       "elevation": 3,
-      "item": "ITEM_TM_FRUSTRATION",
+      "item": "ITEM_TM_GIGA_DRAIN",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM"
     },
     {
@@ -857,7 +857,7 @@
       "x": 38,
       "y": 63,
       "elevation": 3,
-      "item": "ITEM_SHARP_BEAK",
+      "item": "ITEM_TM_BULK_UP",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL"
     },
     {
@@ -900,7 +900,7 @@
       "x": 26,
       "y": 120,
       "elevation": 3,
-      "item": "ITEM_TM_SOLAR_BEAM",
+      "item": "ITEM_PETAYA_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_FULL_HEAL"
     },
     {
@@ -908,7 +908,7 @@
       "x": 20,
       "y": 29,
       "elevation": 3,
-      "item": "ITEM_TM_PROTECT",
+      "item": "ITEM_SILVER_POWDER",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_MAX_ETHER"
     },
     {

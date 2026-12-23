@@ -51,7 +51,7 @@
       "x": 32,
       "y": 29,
       "elevation": 0,
-      "item": "ITEM_ANTIDOTE",
+      "item": "ITEM_SPELL_TAG",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC"
     },
     {
@@ -59,7 +59,7 @@
       "x": 27,
       "y": 8,
       "elevation": 0,
-      "item": "ITEM_BRIGHT_POWDER",
+      "item": "ITEM_SALAC_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM"
     },
     {
@@ -67,7 +67,7 @@
       "x": 7,
       "y": 5,
       "elevation": 0,
-      "item": "ITEM_IAPAPA_BERRY",
+      "item": "ITEM_SHARP_BEAK",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN"
     },
     {
@@ -75,7 +75,7 @@
       "x": 19,
       "y": 43,
       "elevation": 0,
-      "item": "ITEM_TM_BULK_UP",
+      "item": "ITEM_LEMONADE",
       "flag": "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON"
     }
   ]

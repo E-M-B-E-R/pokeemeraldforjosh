@@ -232,7 +232,7 @@
       "x": 8,
       "y": 10,
       "elevation": 3,
-      "item": "ITEM_MAGO_BERRY",
+      "item": "ITEM_ENERGY_POWDER",
       "flag": "FLAG_HIDDEN_ITEM_JAGGED_PASS_FULL_HEAL"
     },
     {
@@ -240,7 +240,7 @@
       "x": 7,
       "y": 29,
       "elevation": 3,
-      "item": "ITEM_MAX_POTION",
+      "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_JAGGED_PASS_GREAT_BALL"
     }
   ]

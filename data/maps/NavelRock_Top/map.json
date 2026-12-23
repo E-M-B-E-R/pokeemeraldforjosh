@@ -55,7 +55,7 @@
       "x": 12,
       "y": 9,
       "elevation": 3,
-      "item": "ITEM_MOOMOO_MILK",
+      "item": "ITEM_TM_ICE_BEAM",
       "flag": "FLAG_HIDDEN_ITEM_NAVEL_ROCK_TOP_SACRED_ASH"
     }
   ]
