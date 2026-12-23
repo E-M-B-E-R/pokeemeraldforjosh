@@ -293,7 +293,8 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
     GenerateFontHalfRowLookupTable(printerTemplate->fgColor, printerTemplate->bgColor, printerTemplate->shadowColor);
     if (speed != TEXT_SKIP_DRAW && speed != 0)
     {
-        --sTempTextPrinter.textSpeed;
+        // Text appears instantly instead of one character at a time
+        sTempTextPrinter.textSpeed = 0;
         sTextPrinters[printerTemplate->windowId] = sTempTextPrinter;
     }
     else
@@ -327,6 +328,19 @@ void RunTextPrinters(void)
             if (sTextPrinters[i].active)
             {
                 u16 renderCmd = RenderFont(&sTextPrinters[i]);
+
+                // Draw every character up to the next wait or the end of the text in one frame
+                if (renderCmd == RENDER_PRINT)
+                {
+                    int limit;
+                    u16 nextCmd = RENDER_PRINT;
+
+                    for (limit = 0; limit < 0x400 && nextCmd == RENDER_PRINT; limit++)
+                        nextCmd = RenderFont(&sTextPrinters[i]);
+                    CopyWindowToVram(sTextPrinters[i].printerTemplate.windowId, COPYWIN_GFX);
+                    if (nextCmd != RENDER_PRINT)
+                        renderCmd = nextCmd;
+                }
                 switch (renderCmd)
                 {
                 case RENDER_PRINT:
