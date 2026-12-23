@@ -376,11 +376,9 @@ static u8 PickWildMonNature(void)
     return Random() % NUM_NATURES;
 }
 
-// Wild levels follow the lead Pokemon, staying within 2 levels below and 5 above it.
+// Wild levels are rolled uniformly from 1 below to 4 above the lead Pokemon.
 static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
 {
-    u8 level = ChooseWildMonLevelUnscaled(wildPokemon);
-    u8 min = wildPokemon->minLevel < wildPokemon->maxLevel ? wildPokemon->minLevel : wildPokemon->maxLevel;
     s32 lead = 0, scaled, i;
 
     for (i = 0; i < PARTY_SIZE; i++)
@@ -393,13 +391,22 @@ static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
         }
     }
     if (lead == 0)
-        return level;
+        return ChooseWildMonLevelUnscaled(wildPokemon);
 
-    scaled = lead - 2 + (level - min);
-    if (scaled > lead + 5)
-        scaled = lead + 5;
-    if (scaled < lead - 2)
-        scaled = lead - 2;
+    scaled = lead - 1 + Random() % 6;
+
+    // Hustle, Vital Spirit and Pressure favor the higher of two rolls
+    if (!GetMonData(&gPlayerParty[0], MON_DATA_SANITY_IS_EGG))
+    {
+        u8 ability = GetMonAbility(&gPlayerParty[0]);
+        if (ability == ABILITY_HUSTLE || ability == ABILITY_VITAL_SPIRIT || ability == ABILITY_PRESSURE)
+        {
+            s32 second = lead - 1 + Random() % 6;
+            if (second > scaled)
+                scaled = second;
+        }
+    }
+
     if (scaled < 2)
         scaled = 2;
     if (scaled > MAX_LEVEL)
