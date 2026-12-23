@@ -2161,8 +2161,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
             }
 
             RandomizeMonMoves(&party[i], (trainerNum * 8 + i) * 2246822519u + 777);
-            if (GetMonData(&party[i], MON_DATA_HELD_ITEM) == ITEM_NONE)
-                RandomizeMonHeldItem(&party[i], Random32());
+            RandomizeMonTrainerHeldItem(&party[i], Random32());
         }
 
         gBattleTypeFlags |= gTrainers[trainerNum].doubleBattle;

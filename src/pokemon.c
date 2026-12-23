@@ -6741,6 +6741,19 @@ static const u16 sRandomHeldItems[] =
     ITEM_UP_GRADE, ITEM_SHELL_BELL, ITEM_SEA_INCENSE, ITEM_LAX_INCENSE,
 };
 
+// Items that directly help in battle, used for trainer Pokémon.
+static const u16 sTrainerHeldItems[] =
+{
+    ITEM_SITRUS_BERRY, ITEM_LUM_BERRY, ITEM_LIECHI_BERRY, ITEM_GANLON_BERRY, ITEM_SALAC_BERRY,
+    ITEM_PETAYA_BERRY, ITEM_APICOT_BERRY, ITEM_LANSAT_BERRY, ITEM_STARF_BERRY, ITEM_LEPPA_BERRY,
+    ITEM_QUICK_CLAW, ITEM_CHOICE_BAND, ITEM_KINGS_ROCK, ITEM_FOCUS_BAND, ITEM_SCOPE_LENS,
+    ITEM_LEFTOVERS, ITEM_SHELL_BELL, ITEM_BRIGHT_POWDER, ITEM_WHITE_HERB, ITEM_MENTAL_HERB,
+    ITEM_SILVER_POWDER, ITEM_SOFT_SAND, ITEM_HARD_STONE, ITEM_MIRACLE_SEED, ITEM_BLACK_GLASSES,
+    ITEM_BLACK_BELT, ITEM_MAGNET, ITEM_MYSTIC_WATER, ITEM_SHARP_BEAK, ITEM_POISON_BARB,
+    ITEM_NEVER_MELT_ICE, ITEM_SPELL_TAG, ITEM_TWISTED_SPOON, ITEM_CHARCOAL, ITEM_DRAGON_FANG,
+    ITEM_SILK_SCARF, ITEM_SEA_INCENSE, ITEM_LAX_INCENSE,
+};
+
 static u32 NextRandomizerValue(u32 *state)
 {
     *state = *state * 1103515245 + 24691;
@@ -6750,6 +6763,13 @@ static u32 NextRandomizerValue(u32 *state)
 void RandomizeMonHeldItem(struct Pokemon *mon, u32 seed)
 {
     u16 item = sRandomHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sRandomHeldItems)];
+
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+}
+
+void RandomizeMonTrainerHeldItem(struct Pokemon *mon, u32 seed)
+{
+    u16 item = sTrainerHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sTrainerHeldItems)];
 
     SetMonData(mon, MON_DATA_HELD_ITEM, &item);
 }
