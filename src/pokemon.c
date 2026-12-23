@@ -2304,7 +2304,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
 
 // Rewrites the upper personality bits so the mon is shiny for the player's trainer ID.
 // The low byte (gender, ability slot) and the nature are preserved.
-u32 MakePersonalityShiny(u32 personality, u8 nature)
+static u32 MakePersonalityShiny(u32 personality, u8 nature)
 {
     u32 otId = gSaveBlock2Ptr->playerTrainerId[0]
              | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
