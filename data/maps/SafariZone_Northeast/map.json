@@ -151,7 +151,7 @@
       "x": 31,
       "y": 35,
       "elevation": 3,
-      "item": "ITEM_RARE_CANDY",
+      "item": "ITEM_FRESH_WATER",
       "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_RARE_CANDY"
     },
     {
@@ -159,7 +159,7 @@
       "x": 21,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_ZINC",
+      "item": "ITEM_TIMER_BALL",
       "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC"
     }
   ]

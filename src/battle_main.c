@@ -2030,6 +2030,22 @@ static u8 ScaleTrainerMonLevel(u8 level, s32 delta)
     return scaled > MAX_LEVEL ? MAX_LEVEL : scaled;
 }
 
+static u16 RandomTrainerSpecies(u16 trainerNum, u8 slot)
+{
+    u32 state = (trainerNum * 8 + slot) * 2654435761u + 12345;
+
+    while (TRUE)
+    {
+        u16 species;
+
+        state = state * 1103515245 + 24691;
+        species = 1 + (state >> 16) % SPECIES_CHIMECHO;
+        if (species > SPECIES_CELEBI && species < SPECIES_TREECKO)
+            continue;
+        return species;
+    }
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 firstTrainer)
 {
     u32 nameHash = 0;
@@ -2082,24 +2098,24 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
             {
                 const struct TrainerMonNoItemDefaultMoves *partyData = gTrainers[trainerNum].party.NoItemDefaultMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                for (j = 0; gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j] != EOS; j++)
+                    nameHash += gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], RandomTrainerSpecies(trainerNum, i), ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 break;
             }
             case F_TRAINER_PARTY_CUSTOM_MOVESET:
             {
                 const struct TrainerMonNoItemCustomMoves *partyData = gTrainers[trainerNum].party.NoItemCustomMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                for (j = 0; gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j] != EOS; j++)
+                    nameHash += gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], RandomTrainerSpecies(trainerNum, i), ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)
                 {
@@ -2112,12 +2128,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
             {
                 const struct TrainerMonItemDefaultMoves *partyData = gTrainers[trainerNum].party.ItemDefaultMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                for (j = 0; gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j] != EOS; j++)
+                    nameHash += gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], RandomTrainerSpecies(trainerNum, i), ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
                 break;
@@ -2126,12 +2142,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
             {
                 const struct TrainerMonItemCustomMoves *partyData = gTrainers[trainerNum].party.ItemCustomMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                for (j = 0; gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j] != EOS; j++)
+                    nameHash += gSpeciesNames[RandomTrainerSpecies(trainerNum, i)][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], RandomTrainerSpecies(trainerNum, i), ScaleTrainerMonLevel(partyData[i].lvl, levelDelta), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
 
@@ -2143,6 +2159,9 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
                 break;
             }
             }
+
+            RandomizeMonMoves(&party[i], (trainerNum * 8 + i) * 2246822519u + 777);
+            RandomizeMonTrainerHeldItem(&party[i], Random32());
         }
 
         gBattleTypeFlags |= gTrainers[trainerNum].doubleBattle;

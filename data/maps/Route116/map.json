@@ -514,7 +514,7 @@
       "x": 22,
       "y": 9,
       "elevation": 3,
-      "item": "ITEM_SUPER_POTION",
+      "item": "ITEM_LEFTOVERS",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_116_SUPER_POTION"
     },
     {
@@ -522,7 +522,7 @@
       "x": 70,
       "y": 13,
       "elevation": 3,
-      "item": "ITEM_BLACK_GLASSES",
+      "item": "ITEM_TM_TAUNT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES"
     }
   ]

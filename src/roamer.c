@@ -211,6 +211,9 @@ void CreateRoamerMonInstance(void)
     SetMonData(mon, MON_DATA_CUTE, &ROAMER->cute);
     SetMonData(mon, MON_DATA_SMART, &ROAMER->smart);
     SetMonData(mon, MON_DATA_TOUGH, &ROAMER->tough);
+    // Seeded by personality so the roamer keeps the same moves between encounters
+    RandomizeMonMoves(mon, ROAMER->personality);
+    RandomizeMonHeldItem(mon, ROAMER->personality + 1);
 }
 
 bool8 TryStartRoamerEncounter(void)

@@ -2111,19 +2111,6 @@ static const u16 sHMMoves[] =
     MOVE_ROCK_SMASH, MOVE_WATERFALL, MOVE_DIVE, HM_MOVES_END
 };
 
-static const struct SpeciesItem sAlteringCaveWildMonHeldItems[] =
-{
-    {SPECIES_NONE,      ITEM_NONE},
-    {SPECIES_MAREEP,    ITEM_GANLON_BERRY},
-    {SPECIES_PINECO,    ITEM_APICOT_BERRY},
-    {SPECIES_HOUNDOUR,  ITEM_BIG_MUSHROOM},
-    {SPECIES_TEDDIURSA, ITEM_PETAYA_BERRY},
-    {SPECIES_AIPOM,     ITEM_BERRY_JUICE},
-    {SPECIES_SHUCKLE,   ITEM_BERRY_JUICE},
-    {SPECIES_STANTLER,  ITEM_PETAYA_BERRY},
-    {SPECIES_SMEARGLE,  ITEM_SALAC_BERRY},
-};
-
 static const struct OamData sOamData_64x64 =
 {
     .y = 0,
@@ -6736,68 +6723,107 @@ void SetMonPreventsSwitchingString(void)
     BattleStringExpandPlaceholders(gText_PkmnsXPreventsSwitching, gStringVar4);
 }
 
-static s32 GetWildMonTableIdInAlteringCave(u16 species)
+// Held items that are actually useful on any Pokémon ("bad" items such as species-specific
+// items, Macho Brace, mail and Everstone are excluded).
+static const u16 sRandomHeldItems[] =
 {
+    ITEM_ORAN_BERRY, ITEM_SITRUS_BERRY, ITEM_PECHA_BERRY, ITEM_CHERI_BERRY, ITEM_CHESTO_BERRY,
+    ITEM_RAWST_BERRY, ITEM_ASPEAR_BERRY, ITEM_PERSIM_BERRY, ITEM_LUM_BERRY, ITEM_LEPPA_BERRY,
+    ITEM_FIGY_BERRY, ITEM_WIKI_BERRY, ITEM_MAGO_BERRY, ITEM_AGUAV_BERRY, ITEM_IAPAPA_BERRY,
+    ITEM_LIECHI_BERRY, ITEM_GANLON_BERRY, ITEM_SALAC_BERRY, ITEM_PETAYA_BERRY, ITEM_APICOT_BERRY,
+    ITEM_LANSAT_BERRY, ITEM_STARF_BERRY, ITEM_BRIGHT_POWDER, ITEM_WHITE_HERB, ITEM_EXP_SHARE,
+    ITEM_QUICK_CLAW, ITEM_SOOTHE_BELL, ITEM_MENTAL_HERB, ITEM_CHOICE_BAND, ITEM_KINGS_ROCK,
+    ITEM_SILVER_POWDER, ITEM_AMULET_COIN, ITEM_CLEANSE_TAG, ITEM_SMOKE_BALL, ITEM_FOCUS_BAND,
+    ITEM_LUCKY_EGG, ITEM_SCOPE_LENS, ITEM_METAL_COAT, ITEM_LEFTOVERS, ITEM_DRAGON_SCALE,
+    ITEM_SOFT_SAND, ITEM_HARD_STONE, ITEM_MIRACLE_SEED, ITEM_BLACK_GLASSES, ITEM_BLACK_BELT,
+    ITEM_MAGNET, ITEM_MYSTIC_WATER, ITEM_SHARP_BEAK, ITEM_POISON_BARB, ITEM_NEVER_MELT_ICE,
+    ITEM_SPELL_TAG, ITEM_TWISTED_SPOON, ITEM_CHARCOAL, ITEM_DRAGON_FANG, ITEM_SILK_SCARF,
+    ITEM_UP_GRADE, ITEM_SHELL_BELL, ITEM_SEA_INCENSE, ITEM_LAX_INCENSE,
+};
+
+// Berries with a battle effect, used for trainer Pokémon.
+static const u16 sTrainerHeldItems[] =
+{
+    ITEM_SITRUS_BERRY, ITEM_ORAN_BERRY, ITEM_LUM_BERRY, ITEM_LEPPA_BERRY, ITEM_PERSIM_BERRY,
+    ITEM_CHESTO_BERRY, ITEM_PECHA_BERRY, ITEM_RAWST_BERRY, ITEM_ASPEAR_BERRY, ITEM_CHERI_BERRY,
+    ITEM_FIGY_BERRY, ITEM_WIKI_BERRY, ITEM_MAGO_BERRY, ITEM_AGUAV_BERRY, ITEM_IAPAPA_BERRY,
+    ITEM_LIECHI_BERRY, ITEM_GANLON_BERRY, ITEM_SALAC_BERRY, ITEM_PETAYA_BERRY, ITEM_APICOT_BERRY,
+    ITEM_LANSAT_BERRY, ITEM_STARF_BERRY,
+};
+
+static u32 NextRandomizerValue(u32 *state)
+{
+    *state = *state * 1103515245 + 24691;
+    return *state >> 16;
+}
+
+void RandomizeMonHeldItem(struct Pokemon *mon, u32 seed)
+{
+    u16 item = sRandomHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sRandomHeldItems)];
+
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+}
+
+void RandomizeMonTrainerHeldItem(struct Pokemon *mon, u32 seed)
+{
+    u16 item = sTrainerHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sTrainerHeldItems)];
+
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+}
+
+static u16 PickRandomMove(u32 *state, bool32 damaging, const u16 *moves, s32 count)
+{
+    s32 tries, i;
+
+    for (tries = 0; tries < 500; tries++)
+    {
+        u16 move = 1 + NextRandomizerValue(state) % (MOVES_COUNT - 1);
+
+        if (move == MOVE_STRUGGLE || move == MOVE_SPLASH)
+            continue;
+        if ((gBattleMoves[move].power > 0) != damaging)
+            continue;
+        for (i = 0; i < count; i++)
+            if (moves[i] == move)
+                break;
+        if (i == count)
+            return move;
+    }
+    return MOVE_TACKLE;
+}
+
+// Gives the mon four random moves, each with a 60% chance of being damaging
+// and at least one damaging move guaranteed.
+void RandomizeMonMoves(struct Pokemon *mon, u32 seed)
+{
+    u16 moves[MAX_MON_MOVES];
+    bool32 hasDamaging = FALSE;
     s32 i;
-    for (i = 0; i < (s32) ARRAY_COUNT(sAlteringCaveWildMonHeldItems); i++)
-        if (sAlteringCaveWildMonHeldItems[i].species == species)
-            return i;
-    return 0;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        bool32 damaging = (NextRandomizerValue(&seed) % 100) < 60;
+
+        if (i == MAX_MON_MOVES - 1 && !hasDamaging)
+            damaging = TRUE;
+        if (damaging)
+            hasDamaging = TRUE;
+        moves[i] = PickRandomMove(&seed, damaging, moves, i);
+    }
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u8 pp = gBattleMoves[moves[i]].pp;
+
+        SetMonData(mon, MON_DATA_MOVE1 + i, &moves[i]);
+        SetMonData(mon, MON_DATA_PP1 + i, &pp);
+    }
 }
 
 void SetWildMonHeldItem(void)
 {
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_TRAINER | BATTLE_TYPE_PYRAMID | BATTLE_TYPE_PIKE)))
-    {
-        u16 rnd = Random() % 100;
-        u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, 0);
-        u16 chanceNoItem = 45;
-        u16 chanceNotRare = 95;
-        if (!GetMonData(&gPlayerParty[0], MON_DATA_SANITY_IS_EGG, 0)
-            && GetMonAbility(&gPlayerParty[0]) == ABILITY_COMPOUND_EYES)
-        {
-            chanceNoItem = 20;
-            chanceNotRare = 80;
-        }
-        if (gMapHeader.mapLayoutId == LAYOUT_ALTERING_CAVE)
-        {
-            s32 alteringCaveId = GetWildMonTableIdInAlteringCave(species);
-            if (alteringCaveId != 0)
-            {
-                // In active Altering Cave, use special item list
-                if (rnd < chanceNotRare)
-                    return;
-                SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &sAlteringCaveWildMonHeldItems[alteringCaveId].item);
-            }
-            else
-            {
-                // In inactive Altering Cave, use normal items
-                if (rnd < chanceNoItem)
-                    return;
-                if (rnd < chanceNotRare)
-                    SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &gSpeciesInfo[species].itemCommon);
-                else
-                    SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &gSpeciesInfo[species].itemRare);
-            }
-        }
-        else
-        {
-            if (gSpeciesInfo[species].itemCommon == gSpeciesInfo[species].itemRare && gSpeciesInfo[species].itemCommon != ITEM_NONE)
-            {
-                // Both held items are the same, 100% chance to hold item
-                SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &gSpeciesInfo[species].itemCommon);
-            }
-            else
-            {
-                if (rnd < chanceNoItem)
-                    return;
-                if (rnd < chanceNotRare)
-                    SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &gSpeciesInfo[species].itemCommon);
-                else
-                    SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &gSpeciesInfo[species].itemRare);
-            }
-        }
-    }
+        RandomizeMonHeldItem(&gEnemyParty[0], Random32());
 }
 
 bool8 IsMonShiny(struct Pokemon *mon)
