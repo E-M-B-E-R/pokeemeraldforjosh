@@ -20,7 +20,7 @@ LEGENDARY = {"SPECIES_" + s for s in LEGENDARY}
 
 species_pool = []
 for name, num in re.findall(r"#define (SPECIES_\w+) (\d+)$", open("include/constants/species.h").read(), re.M):
-    if 1 <= int(num) <= 386 and "OLD_UNOWN" not in name:
+    if 1 <= int(num) <= 411 and "OLD_UNOWN" not in name:
         species_pool.append(name)
 
 # Wild encounters
