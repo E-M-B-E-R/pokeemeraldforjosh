@@ -2,7 +2,7 @@
 """Randomizes wild encounter species and field items in place.
 
 Run from the repository root: python3 tools/randomize_data.py [seed]
-Legendaries are never placed in (or removed from) wild tables, key items and
+Legendaries are allowed in wild tables. Key items and
 HMs are never replaced, and "bad" items are never used as replacements.
 """
 import glob
@@ -20,7 +20,7 @@ LEGENDARY = {"SPECIES_" + s for s in LEGENDARY}
 
 species_pool = []
 for name, num in re.findall(r"#define (SPECIES_\w+) (\d+)$", open("include/constants/species.h").read(), re.M):
-    if 1 <= int(num) <= 386 and "OLD_UNOWN" not in name and name not in LEGENDARY:
+    if 1 <= int(num) <= 386 and "OLD_UNOWN" not in name:
         species_pool.append(name)
 
 # Wild encounters
@@ -29,8 +29,6 @@ text = open(path).read()
 
 
 def swap_species(m):
-    if m.group(1) in LEGENDARY:
-        return m.group(0)
     return '"species": "%s"' % rng.choice(species_pool)
 
 

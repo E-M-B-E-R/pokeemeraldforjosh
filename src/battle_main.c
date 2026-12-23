@@ -2042,12 +2042,6 @@ static u16 RandomTrainerSpecies(u16 trainerNum, u8 slot)
         species = 1 + (state >> 16) % SPECIES_CHIMECHO;
         if (species > SPECIES_CELEBI && species < SPECIES_TREECKO)
             continue;
-        if ((species >= SPECIES_ARTICUNO && species <= SPECIES_MOLTRES)
-         || species == SPECIES_MEWTWO || species == SPECIES_MEW
-         || (species >= SPECIES_RAIKOU && species <= SPECIES_SUICUNE)
-         || (species >= SPECIES_LUGIA && species <= SPECIES_CELEBI)
-         || (species >= SPECIES_REGIROCK && species <= SPECIES_DEOXYS))
-            continue;
         return species;
     }
 }
