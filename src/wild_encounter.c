@@ -400,8 +400,8 @@ static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
         scaled = lead + 5;
     if (scaled < lead - 2)
         scaled = lead - 2;
-    if (scaled < 1)
-        scaled = 1;
+    if (scaled < 2)
+        scaled = 2;
     if (scaled > MAX_LEVEL)
         scaled = MAX_LEVEL;
     return scaled;
