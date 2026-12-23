@@ -6741,17 +6741,14 @@ static const u16 sRandomHeldItems[] =
     ITEM_UP_GRADE, ITEM_SHELL_BELL, ITEM_SEA_INCENSE, ITEM_LAX_INCENSE,
 };
 
-// Items that directly help in battle, used for trainer Pokémon.
+// Berries with a battle effect, used for trainer Pokémon.
 static const u16 sTrainerHeldItems[] =
 {
-    ITEM_SITRUS_BERRY, ITEM_LUM_BERRY, ITEM_LIECHI_BERRY, ITEM_GANLON_BERRY, ITEM_SALAC_BERRY,
-    ITEM_PETAYA_BERRY, ITEM_APICOT_BERRY, ITEM_LANSAT_BERRY, ITEM_STARF_BERRY, ITEM_LEPPA_BERRY,
-    ITEM_QUICK_CLAW, ITEM_CHOICE_BAND, ITEM_KINGS_ROCK, ITEM_FOCUS_BAND, ITEM_SCOPE_LENS,
-    ITEM_LEFTOVERS, ITEM_SHELL_BELL, ITEM_BRIGHT_POWDER, ITEM_WHITE_HERB, ITEM_MENTAL_HERB,
-    ITEM_SILVER_POWDER, ITEM_SOFT_SAND, ITEM_HARD_STONE, ITEM_MIRACLE_SEED, ITEM_BLACK_GLASSES,
-    ITEM_BLACK_BELT, ITEM_MAGNET, ITEM_MYSTIC_WATER, ITEM_SHARP_BEAK, ITEM_POISON_BARB,
-    ITEM_NEVER_MELT_ICE, ITEM_SPELL_TAG, ITEM_TWISTED_SPOON, ITEM_CHARCOAL, ITEM_DRAGON_FANG,
-    ITEM_SILK_SCARF, ITEM_SEA_INCENSE, ITEM_LAX_INCENSE,
+    ITEM_SITRUS_BERRY, ITEM_ORAN_BERRY, ITEM_LUM_BERRY, ITEM_LEPPA_BERRY, ITEM_PERSIM_BERRY,
+    ITEM_CHESTO_BERRY, ITEM_PECHA_BERRY, ITEM_RAWST_BERRY, ITEM_ASPEAR_BERRY, ITEM_CHERI_BERRY,
+    ITEM_FIGY_BERRY, ITEM_WIKI_BERRY, ITEM_MAGO_BERRY, ITEM_AGUAV_BERRY, ITEM_IAPAPA_BERRY,
+    ITEM_LIECHI_BERRY, ITEM_GANLON_BERRY, ITEM_SALAC_BERRY, ITEM_PETAYA_BERRY, ITEM_APICOT_BERRY,
+    ITEM_LANSAT_BERRY, ITEM_STARF_BERRY,
 };
 
 static u32 NextRandomizerValue(u32 *state)
@@ -6767,11 +6764,23 @@ void RandomizeMonHeldItem(struct Pokemon *mon, u32 seed)
     SetMonData(mon, MON_DATA_HELD_ITEM, &item);
 }
 
-void RandomizeMonTrainerHeldItem(struct Pokemon *mon, u32 seed)
+// Gives the party member a berry that no earlier party member holds.
+void RandomizeMonTrainerHeldItem(struct Pokemon *party, u8 index, u32 seed)
 {
-    u16 item = sTrainerHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sTrainerHeldItems)];
+    u16 item;
+    s32 i;
+    bool32 duplicate;
 
-    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+    do
+    {
+        item = sTrainerHeldItems[NextRandomizerValue(&seed) % ARRAY_COUNT(sTrainerHeldItems)];
+        duplicate = FALSE;
+        for (i = 0; i < index; i++)
+            if (GetMonData(&party[i], MON_DATA_HELD_ITEM) == item)
+                duplicate = TRUE;
+    } while (duplicate);
+
+    SetMonData(&party[index], MON_DATA_HELD_ITEM, &item);
 }
 
 static u16 PickRandomMove(u32 *state, bool32 damaging, const u16 *moves, s32 count)
