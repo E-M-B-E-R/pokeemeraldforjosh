@@ -57,7 +57,7 @@
       "x": 0,
       "y": 2,
       "elevation": 0,
-      "item": "ITEM_SODA_POP",
+      "item": "ITEM_TM_TORMENT",
       "flag": "FLAG_HIDDEN_ITEM_SS_TIDAL_LOWER_DECK_LEFTOVERS"
     }
   ]

@@ -264,7 +264,7 @@
       "x": 39,
       "y": 35,
       "elevation": 3,
-      "item": "ITEM_SITRUS_BERRY",
+      "item": "ITEM_GUARD_SPEC",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POTION"
     },
     {
@@ -272,7 +272,7 @@
       "x": 26,
       "y": 6,
       "elevation": 3,
-      "item": "ITEM_TM_SKILL_SWAP",
+      "item": "ITEM_DRAGON_FANG",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_1"
     },
     {
@@ -280,7 +280,7 @@
       "x": 40,
       "y": 29,
       "elevation": 3,
-      "item": "ITEM_MENTAL_HERB",
+      "item": "ITEM_GANLON_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_2"
     },
     {
@@ -288,7 +288,7 @@
       "x": 4,
       "y": 19,
       "elevation": 3,
-      "item": "ITEM_TM_DIG",
+      "item": "ITEM_PERSIM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POKE_BALL"
     },
     {

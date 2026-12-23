@@ -143,7 +143,7 @@
       "x": 28,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_KINGS_ROCK",
+      "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_ELIXIR"
     },
     {
@@ -151,7 +151,7 @@
       "x": 37,
       "y": 1,
       "elevation": 3,
-      "item": "ITEM_MAGOST_BERRY",
+      "item": "ITEM_MAGNET",
       "flag": "FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL"
     }
   ]

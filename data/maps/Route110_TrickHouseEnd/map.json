@@ -62,7 +62,7 @@
       "x": 4,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_REVIVE",
+      "item": "ITEM_METAL_COAT",
       "flag": "FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET"
     }
   ]

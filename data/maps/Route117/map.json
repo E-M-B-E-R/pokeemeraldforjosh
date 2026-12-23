@@ -379,7 +379,7 @@
       "x": 3,
       "y": 18,
       "elevation": 3,
-      "item": "ITEM_MAX_ELIXIR",
+      "item": "ITEM_TM_SAFEGUARD",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_117_REPEL"
     }
   ]

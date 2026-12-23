@@ -133,7 +133,7 @@
       "x": 38,
       "y": 14,
       "elevation": 3,
-      "item": "ITEM_SODA_POP",
+      "item": "ITEM_HYPER_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY"
     }
   ]

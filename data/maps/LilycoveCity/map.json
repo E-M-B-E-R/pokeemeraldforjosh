@@ -501,7 +501,7 @@
       "x": 36,
       "y": 31,
       "elevation": 3,
-      "item": "ITEM_TM_FACADE",
+      "item": "ITEM_TM_DIG",
       "flag": "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE"
     },
     {
@@ -509,7 +509,7 @@
       "x": 61,
       "y": 7,
       "elevation": 0,
-      "item": "ITEM_TM_SHOCK_WAVE",
+      "item": "ITEM_STARF_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_PP_UP"
     },
     {
@@ -517,7 +517,7 @@
       "x": 64,
       "y": 31,
       "elevation": 0,
-      "item": "ITEM_METAL_COAT",
+      "item": "ITEM_SAFARI_BALL",
       "flag": "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_POKE_BALL"
     }
   ]

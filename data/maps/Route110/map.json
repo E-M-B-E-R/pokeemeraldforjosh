@@ -730,7 +730,7 @@
       "x": 35,
       "y": 39,
       "elevation": 3,
-      "item": "ITEM_TM_FOCUS_PUNCH",
+      "item": "ITEM_RABUTA_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_110_REVIVE"
     },
     {
@@ -738,7 +738,7 @@
       "x": 33,
       "y": 45,
       "elevation": 3,
-      "item": "ITEM_SACRED_ASH",
+      "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_110_GREAT_BALL"
     },
     {
@@ -746,7 +746,7 @@
       "x": 4,
       "y": 35,
       "elevation": 3,
-      "item": "ITEM_ENERGY_ROOT",
+      "item": "ITEM_LUXURY_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_110_POKE_BALL"
     },
     {
@@ -754,7 +754,7 @@
       "x": 37,
       "y": 67,
       "elevation": 3,
-      "item": "ITEM_TM_SHADOW_BALL",
+      "item": "ITEM_SACRED_ASH",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_110_FULL_HEAL"
     },
     {

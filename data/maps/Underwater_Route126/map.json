@@ -46,7 +46,7 @@
       "x": 30,
       "y": 17,
       "elevation": 3,
-      "item": "ITEM_REVIVE",
+      "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE"
     },
     {
@@ -54,7 +54,7 @@
       "x": 41,
       "y": 19,
       "elevation": 3,
-      "item": "ITEM_RAZZ_BERRY",
+      "item": "ITEM_TM_HIDDEN_POWER",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL"
     },
     {
@@ -62,7 +62,7 @@
       "x": 63,
       "y": 19,
       "elevation": 3,
-      "item": "ITEM_SMOKE_BALL",
+      "item": "ITEM_LUCKY_PUNCH",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_STARDUST"
     },
     {
@@ -70,7 +70,7 @@
       "x": 10,
       "y": 36,
       "elevation": 3,
-      "item": "ITEM_GANLON_BERRY",
+      "item": "ITEM_WATER_STONE",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_PEARL"
     },
     {
@@ -78,7 +78,7 @@
       "x": 11,
       "y": 39,
       "elevation": 3,
-      "item": "ITEM_ICE_HEAL",
+      "item": "ITEM_LIGHT_BALL",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_IRON"
     },
     {
@@ -86,7 +86,7 @@
       "x": 12,
       "y": 35,
       "elevation": 3,
-      "item": "ITEM_TM_TORMENT",
+      "item": "ITEM_LEMONADE",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_YELLOW_SHARD"
     },
     {
@@ -94,7 +94,7 @@
       "x": 65,
       "y": 60,
       "elevation": 3,
-      "item": "ITEM_TM_HIDDEN_POWER",
+      "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_BIG_PEARL"
     },
     {
@@ -102,7 +102,7 @@
       "x": 9,
       "y": 77,
       "elevation": 3,
-      "item": "ITEM_DIRE_HIT",
+      "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_BLUE_SHARD"
     }
   ]

@@ -849,7 +849,7 @@
       "x": 17,
       "y": 82,
       "elevation": 3,
-      "item": "ITEM_SUPER_REPEL",
+      "item": "ITEM_TM_FRUSTRATION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM"
     },
     {
@@ -857,7 +857,7 @@
       "x": 38,
       "y": 63,
       "elevation": 3,
-      "item": "ITEM_SUPER_REPEL",
+      "item": "ITEM_SHARP_BEAK",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL"
     },
     {
@@ -900,7 +900,7 @@
       "x": 26,
       "y": 120,
       "elevation": 3,
-      "item": "ITEM_SPELL_TAG",
+      "item": "ITEM_TM_SOLAR_BEAM",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_FULL_HEAL"
     },
     {
@@ -908,7 +908,7 @@
       "x": 20,
       "y": 29,
       "elevation": 3,
-      "item": "ITEM_HEART_SCALE",
+      "item": "ITEM_TM_PROTECT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_MAX_ETHER"
     },
     {

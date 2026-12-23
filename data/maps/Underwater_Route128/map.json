@@ -41,7 +41,7 @@
       "x": 38,
       "y": 19,
       "elevation": 3,
-      "item": "ITEM_TM_CALM_MIND",
+      "item": "ITEM_WIKI_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_128_PROTEIN"
     },
     {
@@ -49,7 +49,7 @@
       "x": 69,
       "y": 18,
       "elevation": 3,
-      "item": "ITEM_ELIXIR",
+      "item": "ITEM_IRON",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_128_PEARL"
     }
   ]

@@ -827,7 +827,7 @@
       "x": 9,
       "y": 1,
       "elevation": 3,
-      "item": "ITEM_TM_LIGHT_SCREEN",
+      "item": "ITEM_POMEG_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1"
     },
     {
@@ -835,7 +835,7 @@
       "x": 31,
       "y": 11,
       "elevation": 3,
-      "item": "ITEM_HP_UP",
+      "item": "ITEM_IRON",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_120_REVIVE"
     },
     {
@@ -843,7 +843,7 @@
       "x": 0,
       "y": 86,
       "elevation": 3,
-      "item": "ITEM_LEPPA_BERRY",
+      "item": "ITEM_POMEG_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_2"
     },
     {
@@ -851,7 +851,7 @@
       "x": 24,
       "y": 42,
       "elevation": 3,
-      "item": "ITEM_REPEAT_BALL",
+      "item": "ITEM_TM_THUNDERBOLT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_120_ZINC"
     },
     {

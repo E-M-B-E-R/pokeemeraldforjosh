@@ -508,7 +508,7 @@
       "x": 23,
       "y": 10,
       "elevation": 3,
-      "item": "ITEM_SODA_POP",
+      "item": "ITEM_TM_FLAMETHROWER",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_121_HP_UP"
     },
     {
@@ -516,7 +516,7 @@
       "x": 58,
       "y": 3,
       "elevation": 3,
-      "item": "ITEM_TM_GIGA_DRAIN",
+      "item": "ITEM_SUN_STONE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_121_NUGGET"
     },
     {
@@ -524,7 +524,7 @@
       "x": 72,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_LAX_INCENSE",
+      "item": "ITEM_TM_DIG",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_121_FULL_HEAL"
     },
     {
@@ -532,7 +532,7 @@
       "x": 68,
       "y": 8,
       "elevation": 3,
-      "item": "ITEM_DRAGON_FANG",
+      "item": "ITEM_TM_BULLET_SEED",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE"
     }
   ]
