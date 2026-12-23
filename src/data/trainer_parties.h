@@ -3385,7 +3385,7 @@ static const struct TrainerMonItemCustomMoves sParty_Roxanne1[] = {
     .species = SPECIES_NOSEPASS,
     .heldItem = ITEM_ORAN_BERRY,
     .moves = {MOVE_BLOCK, MOVE_HARDEN, MOVE_TACKLE, MOVE_ROCK_TOMB}
-    }
+    },
     {
     .iv = 200,
     .lvl = 15,
@@ -3430,7 +3430,7 @@ static const struct TrainerMonItemCustomMoves sParty_Brawly1[] = {
     .species = SPECIES_MAKUHITA,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_ARM_THRUST, MOVE_VITAL_THROW, MOVE_REVERSAL, MOVE_BULK_UP}
-    }
+    },
     {
     .iv = 200,
     .lvl = 19,
@@ -3482,7 +3482,7 @@ static const struct TrainerMonItemCustomMoves sParty_Wattson1[] = {
     .species = SPECIES_MANECTRIC,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_WAVE, MOVE_SHOCK_WAVE, MOVE_HOWL}
-    }
+    },
     {
     .iv = 250,
     .lvl = 24,
@@ -3527,7 +3527,7 @@ static const struct TrainerMonItemCustomMoves sParty_Flannery1[] = {
     .species = SPECIES_TORKOAL,
     .heldItem = ITEM_WHITE_HERB,
     .moves = {MOVE_OVERHEAT, MOVE_SUNNY_DAY, MOVE_BODY_SLAM, MOVE_ATTRACT}
-    }
+    },
     {
     .iv = 250,
     .lvl = 29,
@@ -3572,7 +3572,7 @@ static const struct TrainerMonItemCustomMoves sParty_Norman1[] = {
     .species = SPECIES_SLAKING,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_COUNTER, MOVE_YAWN, MOVE_FACADE, MOVE_FAINT_ATTACK}
-    }
+    },
     {
     .iv = 250,
     .lvl = 31,
@@ -3624,7 +3624,7 @@ static const struct TrainerMonItemCustomMoves sParty_Winona1[] = {
     .species = SPECIES_ALTARIA,
     .heldItem = ITEM_ORAN_BERRY,
     .moves = {MOVE_EARTHQUAKE, MOVE_DRAGON_BREATH, MOVE_DRAGON_DANCE, MOVE_AERIAL_ACE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 33,
@@ -3662,7 +3662,7 @@ static const struct TrainerMonItemCustomMoves sParty_TateAndLiza1[] = {
     .species = SPECIES_SOLROCK,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_SUNNY_DAY, MOVE_SOLAR_BEAM, MOVE_PSYCHIC, MOVE_FLAMETHROWER}
-    }
+    },
     {
     .iv = 250,
     .lvl = 42,
@@ -3714,7 +3714,7 @@ static const struct TrainerMonItemCustomMoves sParty_Juan1[] = {
     .species = SPECIES_KINGDRA,
     .heldItem = ITEM_CHESTO_BERRY,
     .moves = {MOVE_WATER_PULSE, MOVE_DOUBLE_TEAM, MOVE_ICE_BEAM, MOVE_REST}
-    }
+    },
     {
     .iv = 250,
     .lvl = 46,
@@ -10438,7 +10438,7 @@ static const struct TrainerMonItemCustomMoves sParty_Roxanne2[] = {
     .species = SPECIES_NOSEPASS,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_DOUBLE_TEAM, MOVE_EXPLOSION, MOVE_PROTECT, MOVE_ROCK_SLIDE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 37,
@@ -10490,7 +10490,7 @@ static const struct TrainerMonItemCustomMoves sParty_Roxanne3[] = {
     .species = SPECIES_NOSEPASS,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_DOUBLE_TEAM, MOVE_EXPLOSION, MOVE_PROTECT, MOVE_ROCK_SLIDE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 42,
@@ -10535,7 +10535,7 @@ static const struct TrainerMonItemCustomMoves sParty_Roxanne4[] = {
     .species = SPECIES_NOSEPASS,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_DOUBLE_TEAM, MOVE_EXPLOSION, MOVE_PROTECT, MOVE_ROCK_SLIDE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 47,
@@ -10618,7 +10618,7 @@ static const struct TrainerMonItemCustomMoves sParty_Brawly2[] = {
     .species = SPECIES_HARIYAMA,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_FAKE_OUT, MOVE_FOCUS_PUNCH, MOVE_BELLY_DRUM, MOVE_EARTHQUAKE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 37,
@@ -10663,7 +10663,7 @@ static const struct TrainerMonItemCustomMoves sParty_Brawly3[] = {
     .species = SPECIES_HARIYAMA,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_FAKE_OUT, MOVE_FOCUS_PUNCH, MOVE_BELLY_DRUM, MOVE_EARTHQUAKE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 42,
@@ -10715,7 +10715,7 @@ static const struct TrainerMonItemCustomMoves sParty_Brawly4[] = {
     .species = SPECIES_HARIYAMA,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_FAKE_OUT, MOVE_FOCUS_PUNCH, MOVE_BELLY_DRUM, MOVE_EARTHQUAKE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 47,
@@ -10798,7 +10798,7 @@ static const struct TrainerMonItemCustomMoves sParty_Wattson2[] = {
     .species = SPECIES_MANECTRIC,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_BITE, MOVE_THUNDER_WAVE, MOVE_THUNDER, MOVE_PROTECT}
-    }
+    },
     {
     .iv = 255,
     .lvl = 40,
@@ -10850,7 +10850,7 @@ static const struct TrainerMonItemCustomMoves sParty_Wattson3[] = {
     .species = SPECIES_MANECTRIC,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_BITE, MOVE_THUNDER_WAVE, MOVE_THUNDER, MOVE_PROTECT}
-    }
+    },
     {
     .iv = 255,
     .lvl = 45,
@@ -10895,7 +10895,7 @@ static const struct TrainerMonItemCustomMoves sParty_Wattson4[] = {
     .species = SPECIES_MANECTRIC,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_BITE, MOVE_THUNDER_WAVE, MOVE_THUNDER, MOVE_PROTECT}
-    }
+    },
     {
     .iv = 255,
     .lvl = 50,
@@ -10978,7 +10978,7 @@ static const struct TrainerMonItemCustomMoves sParty_Flannery2[] = {
     .species = SPECIES_TORKOAL,
     .heldItem = ITEM_WHITE_HERB,
     .moves = {MOVE_OVERHEAT, MOVE_SUNNY_DAY, MOVE_EXPLOSION, MOVE_ATTRACT}
-    }
+    },
     {
     .iv = 255,
     .lvl = 40,
@@ -11030,7 +11030,7 @@ static const struct TrainerMonItemCustomMoves sParty_Flannery3[] = {
     .species = SPECIES_TORKOAL,
     .heldItem = ITEM_WHITE_HERB,
     .moves = {MOVE_OVERHEAT, MOVE_SUNNY_DAY, MOVE_EXPLOSION, MOVE_ATTRACT}
-    }
+    },
     {
     .iv = 255,
     .lvl = 45,
@@ -11158,7 +11158,7 @@ static const struct TrainerMonItemCustomMoves sParty_Norman2[] = {
     .species = SPECIES_SLAKING,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_HYPER_BEAM, MOVE_FLAMETHROWER, MOVE_THUNDERBOLT, MOVE_SHADOW_BALL}
-    }
+    },
     {
     .iv = 255,
     .lvl = 45,
@@ -11210,7 +11210,7 @@ static const struct TrainerMonItemCustomMoves sParty_Norman3[] = {
     .species = SPECIES_SLAKING,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_HYPER_BEAM, MOVE_FLAMETHROWER, MOVE_THUNDERBOLT, MOVE_SHADOW_BALL}
-    }
+    },
     {
     .iv = 255,
     .lvl = 50,
@@ -11255,7 +11255,7 @@ static const struct TrainerMonItemCustomMoves sParty_Norman4[] = {
     .species = SPECIES_SLAKING,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_HYPER_BEAM, MOVE_FLAMETHROWER, MOVE_THUNDERBOLT, MOVE_SHADOW_BALL}
-    }
+    },
     {
     .iv = 255,
     .lvl = 55,
@@ -11345,7 +11345,7 @@ static const struct TrainerMonItemCustomMoves sParty_Winona2[] = {
     .species = SPECIES_ALTARIA,
     .heldItem = ITEM_CHESTO_BERRY,
     .moves = {MOVE_AERIAL_ACE, MOVE_REST, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE}
-    }
+    },
     {
     .iv = 255,
     .lvl = 45,
@@ -11525,7 +11525,7 @@ static const struct TrainerMonItemCustomMoves sParty_TateAndLiza2[] = {
     .species = SPECIES_SOLROCK,
     .heldItem = ITEM_SITRUS_BERRY,
     .moves = {MOVE_SUNNY_DAY, MOVE_SOLAR_BEAM, MOVE_PSYCHIC, MOVE_FLAMETHROWER}
-    }
+    },
     {
     .iv = 255,
     .lvl = 50,
@@ -11705,7 +11705,7 @@ static const struct TrainerMonItemCustomMoves sParty_Juan2[] = {
     .species = SPECIES_KINGDRA,
     .heldItem = ITEM_CHESTO_BERRY,
     .moves = {MOVE_WATER_PULSE, MOVE_DOUBLE_TEAM, MOVE_ICE_BEAM, MOVE_REST}
-    }
+    },
     {
     .iv = 255,
     .lvl = 51,
@@ -11750,7 +11750,7 @@ static const struct TrainerMonItemCustomMoves sParty_Juan3[] = {
     .species = SPECIES_KINGDRA,
     .heldItem = ITEM_CHESTO_BERRY,
     .moves = {MOVE_WATER_PULSE, MOVE_DOUBLE_TEAM, MOVE_ICE_BEAM, MOVE_REST}
-    }
+    },
     {
     .iv = 255,
     .lvl = 56,
