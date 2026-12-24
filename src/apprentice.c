@@ -335,6 +335,7 @@ static u16 GetRandomAlternateMove(u8 monId)
     u8 id;
     u8 numLearnsetMoves;
     u16 species;
+    u16 randomizedLearnset[MAX_LEVEL_UP_MOVES];
     const u16 *learnset;
     bool32 needTMs = FALSE;
     u16 move = MOVE_NONE;
@@ -343,7 +344,8 @@ static u16 GetRandomAlternateMove(u8 monId)
 
     id = APPRENTICE_SPECIES_ID(monId);
     species = gApprentices[PLAYER_APPRENTICE.id].species[id];
-    learnset = gLevelUpLearnsets[species];
+    GetLevelUpLearnsetBySpecies(species, randomizedLearnset);
+    learnset = randomizedLearnset;
     j = 0;
 
     if (PLAYER_APPRENTICE.lvlMode == APPRENTICE_LVL_MODE_50)
@@ -460,6 +462,7 @@ static void GetLatestLearnedMoves(u16 species, u16 *moves)
 {
     u8 i, j;
     u8 level, numLearnsetMoves;
+    u16 randomizedLearnset[MAX_LEVEL_UP_MOVES];
     const u16 *learnset;
 
     if (PLAYER_APPRENTICE.lvlMode == APPRENTICE_LVL_MODE_50)
@@ -467,7 +470,8 @@ static void GetLatestLearnedMoves(u16 species, u16 *moves)
     else // == APPRENTICE_LVL_MODE_OPEN
         level = 60;
 
-    learnset = gLevelUpLearnsets[species];
+    GetLevelUpLearnsetBySpecies(species, randomizedLearnset);
+    learnset = randomizedLearnset;
     for (i = 0; learnset[i] != LEVEL_UP_END; i++)
     {
         if ((learnset[i] & LEVEL_UP_MOVE_LV) > (level << 9))

@@ -4557,7 +4557,6 @@ static void CreateInGameTradePokemonInternal(u8 whichPlayerMon, u8 whichInGameTr
     struct Pokemon *pokemon = &gEnemyParty[0];
 
     CreateMon(pokemon, inGameTrade->species, level, USE_RANDOM_IVS, TRUE, inGameTrade->personality, OT_ID_PRESET, inGameTrade->otId);
-    RandomizeMonMoves(pokemon, Random32());
     RandomizeMonHeldItem(pokemon, Random32());
 
     SetMonData(pokemon, MON_DATA_HP_IV, &inGameTrade->ivs[0]);

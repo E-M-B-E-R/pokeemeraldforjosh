@@ -2160,7 +2160,6 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
             }
             }
 
-            RandomizeMonMoves(&party[i], (trainerNum * 8 + i) * 2246822519u + 777);
             RandomizeMonTrainerHeldItem(&party[i], Random32());
         }
 

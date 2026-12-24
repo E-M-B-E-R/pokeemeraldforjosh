@@ -9928,7 +9928,9 @@ static void Cmd_handleballthrow(void)
         if (gLastUsedItem == ITEM_SAFARI_BALL)
             catchRate = gBattleStruct->safariCatchFactor * 1275 / 100;
         else
-            catchRate = gSpeciesInfo[gBattleMons[gBattlerTarget].species].catchRate;
+            // 192 produces an odds value of 64 at full HP with a standard
+            // Poké Ball, the closest integer representation of a 25% baseline.
+            catchRate = 192;
 
         if (gLastUsedItem > ITEM_SAFARI_BALL)
         {

@@ -73,6 +73,7 @@ static bool8 ShouldSkipFriendshipChange(void);
 static u8 CopyMonToPC(struct Pokemon *mon);
 
 EWRAM_DATA static u8 sLearningMoveTableID = 0;
+
 EWRAM_DATA u8 gPlayerPartyCount = 0;
 EWRAM_DATA u8 gEnemyPartyCount = 0;
 EWRAM_DATA struct Pokemon gPlayerParty[PARTY_SIZE] = {0};
@@ -3048,20 +3049,32 @@ void GiveMonInitialMoveset(struct Pokemon *mon)
 void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon)
 {
     u16 species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
+    u16 learnset[MAX_LEVEL_UP_MOVES];
+    u16 moves[MAX_MON_MOVES];
     s32 level = GetLevelFromBoxMonExp(boxMon);
     s32 i;
 
-    for (i = 0; gLevelUpLearnsets[species][i] != LEVEL_UP_END; i++)
+    if (level == 1)
+    {
+        GetRandomizedMovesBySpecies(species, moves);
+        for (i = 0; i < MAX_MON_MOVES; i++)
+            GiveMoveToBoxMon(boxMon, moves[i]);
+        return;
+    }
+
+    GetLevelUpLearnsetBySpecies(species, learnset);
+
+    for (i = 0; learnset[i] != LEVEL_UP_END; i++)
     {
         u16 moveLevel;
         u16 move;
 
-        moveLevel = (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_LV);
+        moveLevel = (learnset[i] & LEVEL_UP_MOVE_LV);
 
         if (moveLevel > (level << 9))
             break;
 
-        move = (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID);
+        move = (learnset[i] & LEVEL_UP_MOVE_ID);
 
         if (GiveMoveToBoxMon(boxMon, move) == MON_HAS_MAX_MOVES)
             DeleteFirstMoveAndGiveMoveToBoxMon(boxMon, move);
@@ -3073,6 +3086,9 @@ u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firstMove)
     u32 retVal = MOVE_NONE;
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, NULL);
+    u16 learnset[MAX_LEVEL_UP_MOVES];
+
+    GetLevelUpLearnsetBySpecies(species, learnset);
 
     // since you can learn more than one move per level
     // the game needs to know whether you decided to
@@ -3082,17 +3098,17 @@ u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firstMove)
     {
         sLearningMoveTableID = 0;
 
-        while ((gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_LV) != (level << 9))
+        while ((learnset[sLearningMoveTableID] & LEVEL_UP_MOVE_LV) != (level << 9))
         {
             sLearningMoveTableID++;
-            if (gLevelUpLearnsets[species][sLearningMoveTableID] == LEVEL_UP_END)
+            if (learnset[sLearningMoveTableID] == LEVEL_UP_END)
                 return MOVE_NONE;
         }
     }
 
-    if ((gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_LV) == (level << 9))
+    if ((learnset[sLearningMoveTableID] & LEVEL_UP_MOVE_LV) == (level << 9))
     {
-        gMoveToLearn = (gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_ID);
+        gMoveToLearn = (learnset[sLearningMoveTableID] & LEVEL_UP_MOVE_ID);
         sLearningMoveTableID++;
         retVal = GiveMoveToMon(mon, gMoveToLearn);
     }
@@ -6360,6 +6376,7 @@ u32 CanSpeciesLearnTMHM(u16 species, u8 tm)
 u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
 {
     u16 learnedMoves[MAX_MON_MOVES];
+    u16 learnset[MAX_LEVEL_UP_MOVES];
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
@@ -6368,27 +6385,29 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
     for (i = 0; i < MAX_MON_MOVES; i++)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
 
+    GetLevelUpLearnsetBySpecies(species, learnset);
+
     for (i = 0; i < MAX_LEVEL_UP_MOVES; i++)
     {
         u16 moveLevel;
 
-        if (gLevelUpLearnsets[species][i] == LEVEL_UP_END)
+        if (learnset[i] == LEVEL_UP_END)
             break;
 
-        moveLevel = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_LV;
+        moveLevel = learnset[i] & LEVEL_UP_MOVE_LV;
 
         if (moveLevel <= (level << 9))
         {
-            for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); j++)
+            for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != (learnset[i] & LEVEL_UP_MOVE_ID); j++)
                 ;
 
             if (j == MAX_MON_MOVES)
             {
-                for (k = 0; k < numMoves && moves[k] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); k++)
+                for (k = 0; k < numMoves && moves[k] != (learnset[i] & LEVEL_UP_MOVE_ID); k++)
                     ;
 
                 if (k == numMoves)
-                    moves[numMoves++] = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID;
+                    moves[numMoves++] = learnset[i] & LEVEL_UP_MOVE_ID;
             }
         }
     }
@@ -6398,11 +6417,14 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
 
 u8 GetLevelUpMovesBySpecies(u16 species, u16 *moves)
 {
+    u16 learnset[MAX_LEVEL_UP_MOVES];
     u8 numMoves = 0;
     int i;
 
-    for (i = 0; i < MAX_LEVEL_UP_MOVES && gLevelUpLearnsets[species][i] != LEVEL_UP_END; i++)
-         moves[numMoves++] = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID;
+    GetLevelUpLearnsetBySpecies(species, learnset);
+
+    for (i = 0; i < MAX_LEVEL_UP_MOVES && learnset[i] != LEVEL_UP_END; i++)
+         moves[numMoves++] = learnset[i] & LEVEL_UP_MOVE_ID;
 
      return numMoves;
 }
@@ -6411,6 +6433,7 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 {
     u16 learnedMoves[MAX_MON_MOVES];
     u16 moves[MAX_LEVEL_UP_MOVES];
+    u16 learnset[MAX_LEVEL_UP_MOVES];
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, 0);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
@@ -6422,27 +6445,29 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
     for (i = 0; i < MAX_MON_MOVES; i++)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
 
+    GetLevelUpLearnsetBySpecies(species, learnset);
+
     for (i = 0; i < MAX_LEVEL_UP_MOVES; i++)
     {
         u16 moveLevel;
 
-        if (gLevelUpLearnsets[species][i] == LEVEL_UP_END)
+        if (learnset[i] == LEVEL_UP_END)
             break;
 
-        moveLevel = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_LV;
+        moveLevel = learnset[i] & LEVEL_UP_MOVE_LV;
 
         if (moveLevel <= (level << 9))
         {
-            for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); j++)
+            for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != (learnset[i] & LEVEL_UP_MOVE_ID); j++)
                 ;
 
             if (j == MAX_MON_MOVES)
             {
-                for (k = 0; k < numMoves && moves[k] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); k++)
+                for (k = 0; k < numMoves && moves[k] != (learnset[i] & LEVEL_UP_MOVE_ID); k++)
                     ;
 
                 if (k == numMoves)
-                    moves[numMoves++] = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID;
+                    moves[numMoves++] = learnset[i] & LEVEL_UP_MOVE_ID;
             }
         }
     }
@@ -6771,7 +6796,7 @@ void RandomizeMonTrainerHeldItem(struct Pokemon *mon, u32 seed)
     SetMonData(mon, MON_DATA_HELD_ITEM, &item);
 }
 
-static u16 PickRandomMove(u32 *state, bool32 damaging, const u16 *moves, s32 count)
+static u16 PickRandomMove(u32 *state, bool32 powerful, const u16 *moves, s32 count)
 {
     s32 tries, i;
 
@@ -6781,7 +6806,7 @@ static u16 PickRandomMove(u32 *state, bool32 damaging, const u16 *moves, s32 cou
 
         if (move == MOVE_STRUGGLE || move == MOVE_SPLASH)
             continue;
-        if ((gBattleMoves[move].power > 0) != damaging)
+        if ((gBattleMoves[move].power > 60) != powerful)
             continue;
         for (i = 0; i < count; i++)
             if (moves[i] == move)
@@ -6789,26 +6814,82 @@ static u16 PickRandomMove(u32 *state, bool32 damaging, const u16 *moves, s32 cou
         if (i == count)
             return move;
     }
+
+    for (i = 1; i < MOVES_COUNT; i++)
+    {
+        if (i == MOVE_STRUGGLE || i == MOVE_SPLASH)
+            continue;
+        if ((gBattleMoves[i].power > 60) != powerful)
+            continue;
+        for (tries = 0; tries < count; tries++)
+            if (moves[tries] == i)
+                break;
+        if (tries == count)
+            return i;
+    }
+
     return MOVE_TACKLE;
 }
 
-// Gives the mon four random moves, each with a 60% chance of being damaging
-// and at least one damaging move guaranteed.
-void RandomizeMonMoves(struct Pokemon *mon, u32 seed)
+void GetLevelUpLearnsetBySpecies(u16 species, u16 *learnset)
 {
-    u16 moves[MAX_MON_MOVES];
-    bool32 hasDamaging = FALSE;
+    const u16 *originalLearnset = gLevelUpLearnsets[species];
+    u16 randomizedMoves[MAX_LEVEL_UP_MOVES];
+    u32 state = 0xC13FA9A9u * species + 0x91E10DA5u;
+    s32 originalMoveCount = 0;
+    s32 moveCount;
+    s32 i;
+
+    while (originalMoveCount < MAX_LEVEL_UP_MOVES
+        && originalLearnset[originalMoveCount] != LEVEL_UP_END)
+        originalMoveCount++;
+
+    moveCount = originalMoveCount;
+    if (moveCount < MAX_MON_MOVES)
+        moveCount = MAX_MON_MOVES;
+    if (moveCount >= MAX_LEVEL_UP_MOVES)
+        moveCount = MAX_LEVEL_UP_MOVES - 1;
+
+    for (i = 0; i < moveCount; i++)
+    {
+        u16 level = i < MAX_MON_MOVES ? (1 << 9) : (originalLearnset[i] & LEVEL_UP_MOVE_LV);
+
+        randomizedMoves[i] = PickRandomMove(&state, (NextRandomizerValue(&state) % 100) < 80, randomizedMoves, i);
+        learnset[i] = level | randomizedMoves[i];
+    }
+    learnset[moveCount] = LEVEL_UP_END;
+}
+
+void GetRandomizedMovesBySpecies(u16 species, u16 *moves)
+{
+    u16 selectedMoves[MAX_MON_MOVES];
+    u32 state = 0xC13FA9A9u * species + 0x91E10DA5u;
     s32 i;
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        bool32 damaging = (NextRandomizerValue(&seed) % 100) < 60;
+        selectedMoves[i] = PickRandomMove(&state, (NextRandomizerValue(&state) % 100) < 80, selectedMoves, i);
+        moves[i] = selectedMoves[i];
+    }
+}
 
-        if (i == MAX_MON_MOVES - 1 && !hasDamaging)
-            damaging = TRUE;
-        if (damaging)
-            hasDamaging = TRUE;
-        moves[i] = PickRandomMove(&seed, damaging, moves, i);
+// Gives the mon four random moves, each with an 80% chance of having power
+// greater than 60 and at least one powerful move guaranteed.
+void RandomizeMonMoves(struct Pokemon *mon, u32 seed)
+{
+    u16 moves[MAX_MON_MOVES];
+    bool32 hasPowerful = FALSE;
+    s32 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        bool32 powerful = (NextRandomizerValue(&seed) % 100) < 80;
+
+        if (i == MAX_MON_MOVES - 1 && !hasPowerful)
+            powerful = TRUE;
+        if (powerful)
+            hasPowerful = TRUE;
+        moves[i] = PickRandomMove(&seed, powerful, moves, i);
     }
 
     for (i = 0; i < MAX_MON_MOVES; i++)
